@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>설비 점검 기록</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <!-- 위쪽: 제목과 한 줄 설명 -->
+    <header>
+      <h1>설비 점검 기록</h1>
+      <p class="desc">생산팀이 설비 점검 결과를 적어 두는 곳입니다.</p>
+    </header>
+
+    <!-- 가운데: 입력 칸과 등록 단추 -->
+    <form id="form" novalidate>
+      <label for="date">점검 날짜</label>
+      <input type="date" id="date">
+
+      <label for="name">설비 이름</label>
+      <input type="text" id="name" maxlength="30" placeholder="예: 1호기 컨베이어">
+
+      <label for="status">상태</label>
+      <select id="status">
+        <option value="정상">정상</option>
+        <option value="이상">이상</option>
+      </select>
+
+      <label for="memo">메모</label>
+      <textarea id="memo" rows="3" maxlength="200" placeholder="특이한 점이 있으면 적어 주세요"></textarea>
+
+      <p id="message" class="message" role="alert"></p>
+      <button type="submit">등록</button>
+    </form>
+
+    <!-- 아래쪽: 등록한 점검이 최신순으로 쌓이는 목록 -->
+    <h2>점검 목록</h2>
+    <ul id="list"></ul>
+    <p id="empty" class="empty">아직 등록한 점검이 없습니다.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
