@@ -63,6 +63,7 @@ function showRows(rows) {
   rows.forEach(function (r) {
     list.appendChild(makeItem(r.checked_on, r.equipment_name, r.status, r.memo));
   });
+  empty.textContent = '아직 등록한 점검이 없습니다.';
   empty.style.display = rows.length ? 'none' : 'block';
 }
 
@@ -70,8 +71,12 @@ function showRows(rows) {
 async function loadRows() {
   if (keysMissing) {
     message.textContent = 'config.js에 주소와 키를 넣어 주세요.';
+    empty.textContent = '아직 등록한 점검이 없습니다.';
     return;
   }
+  // 읽어 오는 동안 "불러오는 중…"을 보여 줍니다
+  empty.textContent = '불러오는 중…';
+  empty.style.display = 'block';
   const { data, error } = await db
     .from(TABLE)
     .select('checked_on, equipment_name, status, memo')
@@ -80,6 +85,7 @@ async function loadRows() {
   if (error) {
     console.error('읽기 실패:', error); // 자세한 오류는 콘솔에만
     message.textContent = '잠시 뒤 다시 시도해 주세요.';
+    empty.textContent = '아직 등록한 점검이 없습니다.';
     return;
   }
   showRows(data);
